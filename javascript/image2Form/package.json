@@ -1,0 +1,11 @@
+{
+  "name": "image2form",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Review-first browser extension that fills forms from images and PDFs.",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "start:server": "npm --prefix server run start"
+  }
+}
+

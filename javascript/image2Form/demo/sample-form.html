@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image2Form Demo Form</title>
+    <style>
+      :root {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: #1f2937;
+        background: #f7f7f3;
+      }
+
+      body {
+        margin: 0;
+        padding: 32px 16px;
+      }
+
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        padding: 28px;
+        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.1);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 2rem;
+      }
+
+      p {
+        color: #4b5563;
+      }
+
+      form {
+        display: grid;
+        gap: 18px;
+        margin-top: 24px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      label,
+      fieldset {
+        display: grid;
+        gap: 8px;
+      }
+
+      fieldset {
+        border: 1px solid #d1d5db;
+        border-radius: 14px;
+        padding: 14px;
+      }
+
+      input,
+      select,
+      textarea {
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 12px;
+        font: inherit;
+      }
+
+      .inline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Demo Application Form</h1>
+      <p>Use this page to test Image2Form against a predictable form with mixed field types.</p>
+
+      <form>
+        <div class="grid">
+          <label for="first-name">
+            First Name
+            <input id="first-name" name="firstName" autocomplete="given-name" required>
+          </label>
+
+          <label for="last-name">
+            Last Name
+            <input id="last-name" name="lastName" autocomplete="family-name" required>
+          </label>
+        </div>
+
+        <div class="grid">
+          <label for="id-number">
+            National ID Number
+            <input id="id-number" name="idNumber" required>
+          </label>
+
+          <label for="dob">
+            Date of Birth
+            <input id="dob" name="dateOfBirth" type="date">
+          </label>
+        </div>
+
+        <div class="grid">
+          <label for="email">
+            Email Address
+            <input id="email" name="email" type="email" autocomplete="email">
+          </label>
+
+          <label for="phone">
+            Mobile Number
+            <input id="phone" name="phone" type="tel" autocomplete="tel">
+          </label>
+        </div>
+
+        <label for="address">
+          Street Address
+          <textarea id="address" name="address" rows="3"></textarea>
+        </label>
+
+        <div class="grid">
+          <label for="city">
+            City
+            <input id="city" name="city">
+          </label>
+
+          <label for="postal-code">
+            Postal Code
+            <input id="postal-code" name="postalCode">
+          </label>
+        </div>
+
+        <label for="country">
+          Country
+          <select id="country" name="country">
+            <option value="">Select country</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Botswana">Botswana</option>
+            <option value="Kenya">Kenya</option>
+            <option value="Namibia">Namibia</option>
+            <option value="United States">United States</option>
+          </select>
+        </label>
+
+        <fieldset>
+          <legend>Employment Status</legend>
+          <div class="inline">
+            <label>
+              <input type="radio" name="employmentStatus" value="Employed">
+              Employed
+            </label>
+            <label>
+              <input type="radio" name="employmentStatus" value="Self-employed">
+              Self-employed
+            </label>
+            <label>
+              <input type="radio" name="employmentStatus" value="Student">
+              Student
+            </label>
+            <label>
+              <input type="radio" name="employmentStatus" value="Unemployed">
+              Unemployed
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferences</legend>
+          <label>
+            <input type="checkbox" name="contactByEmail" value="yes">
+            Contact me by email
+          </label>
+          <label>
+            <input type="checkbox" name="termsAccepted" value="yes" required>
+            I confirm the information is accurate
+          </label>
+        </fieldset>
+      </form>
+    </main>
+  </body>
+</html>

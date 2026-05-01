@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image2Form</title>
+    <link rel="stylesheet" href="sidepanel.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Image2Form</p>
+        <h1>Review-first AI form filling</h1>
+        <p class="subtle">Scan the current page, attach an image or PDF, and review every proposed value before anything touches the form.</p>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>1. Connect to the page</h2>
+          <button id="scan-form-button" class="button button-secondary" type="button">Scan Current Form</button>
+        </div>
+        <p id="form-summary" class="muted">No form scanned yet.</p>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>2. Choose source data</h2>
+        </div>
+
+        <label class="field">
+          <span>Backend URL</span>
+          <input id="api-base-input" type="url" value="http://localhost:8787" placeholder="http://localhost:8787">
+        </label>
+
+        <label class="field">
+          <span>Source file</span>
+          <input id="source-file-input" type="file" accept="image/*,.pdf,application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.csv,text/csv,.txt,text/plain">
+        </label>
+
+        <label class="field">
+          <span>Instructions for the assistant</span>
+          <textarea id="instructions-input" rows="4" placeholder="Example: Fill only high-confidence fields, use my legal name exactly as written, and never guess missing values."></textarea>
+        </label>
+
+        <button id="analyze-button" class="button button-primary" type="button">Generate Fill Plan</button>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>3. Review proposed values</h2>
+          <button id="apply-button" class="button button-secondary" type="button" disabled>Apply Selected Fields</button>
+        </div>
+        <p id="status-text" class="status">Waiting for a scanned form and a source file.</p>
+        <div id="results-empty" class="empty-state">
+          Proposed field matches will appear here.
+        </div>
+        <div id="results-list" class="results-list" hidden></div>
+      </section>
+    </main>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
